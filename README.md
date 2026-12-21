@@ -1,11 +1,34 @@
-<div align="center">
+# Arsalan Kais — Personal Portfolio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Minimalist personal profile website built with React 19, Vite, TypeScript, and Tailwind CSS v4. Features a Jet Black & Platinum Light/Dark theme with `localStorage` persistence, responsive navigation, smooth scroll-triggered animations, and direct links to Gmail, GitHub, and LinkedIn.
 
-  <h1>Built with AI Studio</h2>
+## Sections
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **Home** — Introduction, primary actions, and social icon links
+- **About Me** — Overview and education details
+- **My Skills** — Categorized frontend, backend, database, and tooling skills
+- **Contact** — Direct Gmail compose link, one-click copy email button, GitHub, and LinkedIn
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Local Development
 
-</div>
+```bash
+npm install
+npm run dev
+```
+
+## Production Build
+
+```bash
+npm run lint
+npm run build
+```
+
+The production output is generated in `dist/`.
+
+## Deploy on Netlify
+
+1. Push this repository to GitHub.
+2. Open Netlify and select **Add new site → Import an existing project**.
+3. Choose the GitHub repository.
+4. Netlify automatically detects `netlify.toml` (`Build command: npm run build`, `Publish directory: dist`).
+5. Click **Deploy site**.

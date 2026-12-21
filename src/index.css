@@ -1,0 +1,360 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #eaeaea;
+  --card: #ffffff;
+  --ink: #171717;
+  --muted: #666666;
+  --accent: #111111;
+  --secondary: #999999;
+  --border: #d5d5d5;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #090909;
+  --card: #1e1e1e;
+  --ink: #ffffff;
+  --muted: #a3a3a3;
+  --accent: #eaeaea;
+  --secondary: #525252;
+  --border: #303030;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 320ms var(--ease-out-expo),
+    color 320ms var(--ease-out-expo);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+  transition: background-color 320ms var(--ease-out-expo),
+    color 320ms var(--ease-out-expo);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  font-feature-settings: "ss01", "ss02";
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Crisp accessible keyboard focus indicator */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Selection styling matching warm Jet Black & Platinum palette */
+::selection {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.dark ::selection {
+  background-color: #eaeaea;
+  color: #090909;
+}
+
+/* ===== Modern Hero Masked Entrance Animations ===== */
+@keyframes lineRise {
+  from {
+    opacity: 0;
+    transform: translateY(108%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeLift {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ruleDraw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.mask-clip {
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.hero-line {
+  display: block;
+  animation: lineRise 0.85s var(--ease-out-expo) both;
+}
+
+.hero-line-delay-1 {
+  display: block;
+  animation: lineRise 0.9s var(--ease-out-expo) 0.1s both;
+}
+
+.hero-line-delay-2 {
+  display: block;
+  animation: lineRise 0.85s var(--ease-out-expo) 0.22s both;
+}
+
+.hero-rule {
+  transform-origin: left center;
+  animation: ruleDraw 0.75s var(--ease-out-expo) 0.34s both;
+}
+
+.hero-fade-1 {
+  animation: fadeLift 0.75s var(--ease-out-expo) 0.38s both;
+}
+
+.hero-fade-2 {
+  animation: fadeLift 0.75s var(--ease-out-expo) 0.5s both;
+}
+
+.hero-fade-3 {
+  animation: fadeLift 0.75s var(--ease-out-expo) 0.6s both;
+}
+
+/* Subtle warm surface dot texture for editorial depth (ultra faint) */
+.hero-surface {
+  background-image: radial-gradient(
+    rgba(17, 17, 17, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+.dark .hero-surface {
+  background-image: radial-gradient(
+    rgba(234, 234, 234, 0.07) 1px,
+    transparent 1px
+  );
+}
+
+/* Accessible hover/focus micro-tooltip */
+.social-tooltip {
+  position: relative;
+}
+
+.social-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 9px;
+  border-radius: 4px;
+  background-color: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 8px 18px -6px rgba(17, 17, 17, 0.25);
+  transition:
+    opacity 0.2s var(--ease-out-expo),
+    transform 0.2s var(--ease-out-expo);
+  z-index: 30;
+}
+
+.social-tooltip:hover::after,
+.social-tooltip:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===== Staggered Scroll-Triggered Section Reveals ===== */
+.section-reveal .stagger-item {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.7s var(--ease-out-expo) var(--delay, 0ms),
+    transform 0.7s var(--ease-out-expo) var(--delay, 0ms);
+}
+
+.section-reveal[data-reveal="hidden"] .stagger-item {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+/* Fallback if a section itself uses .section-reveal directly */
+.section-reveal[data-reveal="hidden"] {
+  opacity: 1;
+}
+
+/* ===== Silky Animated Underlines ===== */
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.28s var(--ease-out-expo);
+}
+
+.nav-underline:hover::after,
+.nav-underline[aria-current="location"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Animated underline for contact links */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: var(--border);
+  transition: background-color 0.25s var(--ease-out-expo);
+}
+
+.link-underline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  z-index: 1;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.32s var(--ease-out-expo);
+}
+
+.group:hover .link-underline::before,
+.group:focus-visible .link-underline::before {
+  transform: scaleX(1);
+}
+
+/* Smooth accordion transition for mobile drawer */
+.mobile-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.32s var(--ease-out-expo),
+    opacity 0.24s ease;
+}
+
+.mobile-drawer[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.mobile-drawer > div {
+  overflow: hidden;
+}
+
+/* Icon swap feel on theme button */
+@keyframes iconPop {
+  from {
+    opacity: 0;
+    transform: rotate(-35deg) scale(0.72);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.theme-icon-pop {
+  animation: iconPop 0.35s var(--ease-spring) both;
+}
+
+/* ===== Reduced Motion Accessibility ===== */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+    transition: none;
+  }
+
+  .hero-line,
+  .hero-line-delay-1,
+  .hero-line-delay-2,
+  .hero-rule,
+  .hero-fade-1,
+  .hero-fade-2,
+  .hero-fade-3,
+  .theme-icon-pop {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .section-reveal .stagger-item,
+  .section-reveal[data-reveal="hidden"] .stagger-item {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .nav-underline::after,
+  .link-underline::before,
+  .social-tooltip::after,
+  .mobile-drawer {
+    transition: none;
+  }
+}
